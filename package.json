@@ -1,0 +1,46 @@
+{
+  "name": "sanshin-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ブラウザで弾ける三線（さんしん）。オフライン対応の PWA。",
+  "license": "MIT",
+  "author": "piayo.wau",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "assets": "node scripts/generate-assets.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm fmt:check && pnpm test && pnpm build && pnpm test:e2e",
+    "mock": "node --env-file-if-exists=.env tests/mock-server/node.ts"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.13",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "happy-dom": "^21.0.4",
+    "hono": "^5.0.3",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
