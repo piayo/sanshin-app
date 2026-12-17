@@ -7,14 +7,10 @@ settings:
 importers:
 
   .:
-    dependencies:
+    devDependencies:
       '@hono/node-server':
         specifier: ^2.1.13
         version: 2.1.13(hono@5.0.3)
-      hono:
-        specifier: ^5.0.3
-        version: 5.0.3
-    devDependencies:
       '@playwright/test':
         specifier: ^1.66.0
         version: 1.66.0
@@ -27,6 +23,9 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+      hono:
+        specifier: ^5.0.3
+        version: 5.0.3
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0
