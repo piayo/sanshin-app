@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <!--app:head-->
+    <link rel="preload" href="/images/neck.webp" as="image" type="image/webp" />
+  </head>
+  <body>
+    <div class="app" data-app data-audio="idle">
+      <main class="stage">
+        <h1 class="visually-hidden">HTML5 三線</h1>
+        <div class="tuning">
+          <label class="visually-hidden" for="tuning">調子</label>
+          <select id="tuning" class="tuning__select" data-tuning-select><!--app:tunings--></select>
+        </div>
+        <button
+          type="button"
+          class="help-button"
+          data-help-open
+          aria-haspopup="dialog"
+          aria-controls="help"
+          title="遊び方"
+        >
+          <span aria-hidden="true">?</span><span class="visually-hidden">遊び方</span>
+        </button>
+        <div class="board" role="group" aria-label="勘所（押すと音が鳴ります）">
+          <!--app:frets-->
+        </div>
+        <p class="visually-hidden" role="status" data-status-live></p>
+        <div class="status" data-status hidden>
+          <span data-status-text aria-hidden="true"></span>
+          <button type="button" class="status__retry" data-retry hidden>もう一度読み込む</button>
+        </div>
+        <noscript>
+          <p class="noscript">三線を弾くには JavaScript を有効にしてください。</p>
+        </noscript>
+      </main>
+      <footer class="footer">
+        <p>
+          HTML5 三線 / &copy;
+          <a href="https://twitter.com/ruriwo" rel="noopener author" target="_blank"
+            >piayo.wau<span class="visually-hidden">（新しいタブで開きます）</span></a
+          >
+          <span class="footer__version"
+            >ver
+            <!--app:version--></span
+          >
+        </p>
+      </footer>
+    </div>
+
+    <div class="toasts" data-toasts role="status" aria-live="polite"></div>
+
+    <dialog id="help" class="help" data-help aria-labelledby="help-title">
+      <div class="help__body">
+        <h2 id="help-title" tabindex="-1" autofocus>遊び方</h2>
+        <p>
+          三線（さんしん）は沖縄の三本弦の楽器です。画面の棹（さお）に並んだボタンは、
+          三線の楽譜「工工四（くんくんしー）」の勘所（かんどころ）です。押すとその音が鳴ります。
+        </p>
+        <h3>勘所の並び</h3>
+        <p>
+          左の列から男弦（ウージル）・中弦（ナカジル）・女弦（ミージル）。
+          上の段ほど低い音で、下へ行くほど高くなります。同じ弦の音は同時に一つだけ鳴り、
+          別の弦の音は重ねて鳴らせます。
+        </p>
+        <h3>調子（ちょうし）</h3>
+        <p>画面上部のメニューで調弦を切り替えられます。</p>
+        <dl class="help__tunings"><!--app:tuning-help--></dl>
+        <h3>キーボードで弾く</h3>
+        <p>
+          パソコンでは、キーボードの <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> / <kbd>Q</kbd><kbd>W</kbd
+          ><kbd>E</kbd> / <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>Z</kbd><kbd>X</kbd
+          ><kbd>C</kbd> / <kbd>V</kbd>
+          が、盤面の並びのとおりに勘所に対応しています。
+        </p>
+        <h3>オフラインで使う</h3>
+        <p>
+          一度開けば、ネットにつながっていなくても演奏できます。ホーム画面に追加（インストール）すると、
+          アプリのように全画面で使えます。iPhone・iPad でホーム画面に追加した場合は、
+          追加したアイコンから一度ネットにつながった状態で開いてください。
+        </p>
+        <form method="dialog" class="help__actions">
+          <button type="submit" class="help__close" data-help-close>閉じる</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
