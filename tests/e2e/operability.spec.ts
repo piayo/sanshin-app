@@ -190,8 +190,9 @@ test.describe('最初のタップ', () => {
     test.skip(!testInfo.project.use.hasTouch, 'タッチ端末のプロジェクトだけで確かめる');
 
     await openApp(page, '/', { unlock: false });
-    // まだ利用者の操作がないので、AudioContext は止まっている
-    expect(await audioContextState(page)).toBe('suspended');
+    // まだ利用者の操作がないので、AudioContext は止まっている。WebKit は環境によって suspended ではなく
+    // interrupted を返す（CI の Linux で確認。iOS でも着信などの後にこの状態になる）。どちらからも再開できること
+    expect(['suspended', 'interrupted']).toContain(await audioContextState(page));
     expect(await recordedStarts(page)).toHaveLength(0);
 
     const fret = page.getByRole('button', { name: /^工（こう） 女弦/ });
